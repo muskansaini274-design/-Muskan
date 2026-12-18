@@ -1,0 +1,8 @@
+{
+  "path": "firebase-applet-config.json",
+  "type": "text",
+  "extension": "json",
+  "lines": 11,
+  "sizeBytes": 454,
+  "content": "{\n  \"projectId\": \"citric-athlete-cdrm3\",\n  \"appId\": \"1:291289200192:web:4b2300acc8da8611e391a5\",\n  \"apiKey\": \"AIzaSyBy-Eo9Ezsbjr2-zl0t4oWS4ZClH3ENx5M\",\n  \"authDomain\": \"citric-athlete-cdrm3.firebaseapp.com\",\n  \"storageBucket\": \"citric-athlete-cdrm3.firebasestorage.app\",\n  \"messagingSenderId\": \"291289200192\",\n  \"measurementId\": \"\",\n  \"oAuthClientId\": \"291289200192-g45g2v19ahn7avggb8fv54ro1u6m6gm6.apps.googleusercontent.com\",\n  \"recaptchaSiteKey\": \"\"\n}"
+}

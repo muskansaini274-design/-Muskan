@@ -1,0 +1,8 @@
+{
+  "path": "src/components/ResilientImage.tsx",
+  "type": "text",
+  "extension": "tsx",
+  "lines": 52,
+  "sizeBytes": 1274,
+  "content": "import React, { useState } from 'react';\n\ninterface ResilientImageProps {\n  src?: string | null;\n  alt: string;\n  className?: string;\n  fallbackLabel?: string;\n}\n\nexport function ResilientImage({\n  src,\n  alt,\n  className = 'w-full h-full object-cover',\n  fallbackLabel = 'Vibe & Fit Denim',\n}: ResilientImageProps) {\n  const [errored, setErrored] = useState(false);\n\n  if (!src || errored) {\n    return (\n      <div\n        role=\"img\"\n        aria-label={alt}\n        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#F4F4F4] via-[#EAE8E4] to-[#D8C8B5]/40 text-[#171717] p-6 select-none ${className}`}\n      >\n        <svg\n          viewBox=\"0 0 64 64\"\n          className=\"w-10 h-10 text-[#243B5A] mb-2 opacity-80\"\n          fill=\"none\"\n          stroke=\"currentColor\"\n          strokeWidth=\"1.5\"\n        >\n          <path d=\"M18 10h28l4 44H36l-4-24-4 24H14L18 10z\" />\n          <path d=\"M18 18h28\" />\n        </svg>\n        <span className=\"text-xs font-medium tracking-wide text-[#171717]/70 text-center\">\n          {fallbackLabel}\n        </span>\n      </div>\n    );\n  }\n\n  return (\n    <img\n      src={src}\n      alt={alt}\n      referrerPolicy=\"no-referrer\"\n      onError={() => setErrored(true)}\n      className={className}\n    />\n  );\n}\n"
+}

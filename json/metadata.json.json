@@ -1,0 +1,8 @@
+{
+  "path": "metadata.json",
+  "type": "text",
+  "extension": "json",
+  "lines": 7,
+  "sizeBytes": 293,
+  "content": "{\n  \"name\": \"Vibe & Fit by Smridhi Fashions\",\n  \"description\": \"Everyday Fits. Effortless Style. Men's denim jeans e-commerce storefront and operations platform by Smridhi Fashions, Delhi.\",\n  \"requestFramePermissions\": [],\n  \"majorCapabilities\": [\"MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API\"]\n}\n"
+}

@@ -1,0 +1,8 @@
+{
+  "path": "src/lib/storefrontSettingsServer.ts",
+  "type": "text",
+  "extension": "ts",
+  "lines": 44,
+  "sizeBytes": 1210,
+  "content": "import { eq } from 'drizzle-orm';\nimport { db } from '../db/index.ts';\nimport { storeSettings } from '../db/schema.ts';\nimport {\n  DEFAULT_STOREFRONT_CONFIG,\n  mergeStorefrontConfig,\n  StorefrontConfig,\n} from './storefrontConfig.ts';\n\nexport const STOREFRONT_CONFIG_KEY = 'storefront_config';\n\nexport async function getStorefrontConfig(): Promise<StorefrontConfig> {\n  try {\n    const rows = await db\n      .select()\n      .from(storeSettings)\n      .where(eq(storeSettings.key, STOREFRONT_CONFIG_KEY))\n      .limit(1);\n\n    if (rows.length === 0) {\n      return { ...DEFAULT_STOREFRONT_CONFIG };\n    }\n    const parsed = JSON.parse(rows[0].value);\n    return mergeStorefrontConfig(parsed);\n  } catch {\n    return { ...DEFAULT_STOREFRONT_CONFIG };\n  }\n}\n\nexport async function saveStorefrontConfig(nextConfig: StorefrontConfig): Promise<StorefrontConfig> {\n  const sanitized = mergeStorefrontConfig(nextConfig);\n  const serialized = JSON.stringify(sanitized);\n\n  await db\n    .insert(storeSettings)\n    .values({ key: STOREFRONT_CONFIG_KEY, value: serialized })\n    .onConflictDoUpdate({\n      target: storeSettings.key,\n      set: { value: serialized, updatedAt: new Date() },\n    });\n\n  return sanitized;\n}\n"
+}

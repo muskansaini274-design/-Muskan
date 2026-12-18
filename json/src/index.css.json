@@ -1,0 +1,8 @@
+{
+  "path": "src/index.css",
+  "type": "text",
+  "extension": "css",
+  "lines": 37,
+  "sizeBytes": 826,
+  "content": "@import \"tailwindcss\";\n\n@theme {\n  --font-display: \"Outfit\", ui-sans-serif, system-ui, sans-serif;\n  --font-sans: \"DM Sans\", ui-sans-serif, system-ui, sans-serif;\n  --font-mono: \"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace;\n\n  --color-charcoal: #171717;\n  --color-denim: #243B5A;\n  --color-stone: #F4F4F4;\n  --color-sand: #D8C8B5;\n}\n\n@layer base {\n  html {\n    font-family: var(--font-sans);\n    scroll-behavior: smooth;\n  }\n\n  h1, h2, h3, h4, .font-display {\n    font-family: var(--font-display);\n  }\n\n  .tabular-nums {\n    font-variant-numeric: tabular-nums;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: 0.01ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.01ms !important;\n    scroll-behavior: auto !important;\n  }\n}\n"
+}

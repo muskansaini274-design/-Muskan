@@ -1,0 +1,6 @@
+{
+  "name": "Vibe & Fit by Smridhi Fashions",
+  "description": "Everyday Fits. Effortless Style. Men's denim jeans e-commerce storefront and operations platform by Smridhi Fashions, Delhi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

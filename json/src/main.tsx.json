@@ -1,0 +1,8 @@
+{
+  "path": "src/main.tsx",
+  "type": "text",
+  "extension": "tsx",
+  "lines": 19,
+  "sizeBytes": 636,
+  "content": "import { createRoot } from 'react-dom/client';\nimport App from './App.tsx';\nimport './index.css';\n\n// Google Maps Demo Key quota / auth error listeners\n(window as any).gm_authFailure = () => {\n  window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));\n};\nconst origError = console.error;\nconsole.error = (...args: unknown[]) => {\n  origError.apply(console, args);\n  const msg = args.map((a) => String(a)).join(' ');\n  if (msg.includes('OverQuotaMapError') || msg.includes('QuotaExceededError')) {\n    window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));\n  }\n};\n\ncreateRoot(document.getElementById('root')!).render(<App />);\n"
+}
